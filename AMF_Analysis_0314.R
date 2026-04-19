@@ -467,8 +467,6 @@ AMF_subset_species_comp <- AMF_subset_derep %>%
   # One final filter to catch any weirdness from the step above
   filter(!is.na(species_type)) %>%
   
-  # "Drop Unused Levels" - this is the magic fix for the phantom NA bars!
-  # It tells R: "If a category is empty, forget it ever existed."
   mutate(species_type = factor(species_type, levels = c("Single Species", "Multi-Species")),
          Crop_clean = factor(Crop_clean)) %>%
   
@@ -512,10 +510,8 @@ ggplot(AMF_subset_species_comp, aes(x = species_type, y = Yield, fill = Colour_S
     title = "AMF Treatment Yield vs Control by AMF Inoculum Type"
   ) +
   
-  # This part adds your custom subtitle to the X-axis labels
   scale_x_discrete(labels = function(x) paste0(x, "\n(Treatment | Control)")) + 
   
-  # Keeping your manual colors
   scale_fill_manual(values = c(
     "Single Species.Biostimulant" = "seagreen3", 
     "Single Species.Control"      = "seagreen",
